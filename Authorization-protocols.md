@@ -29,7 +29,7 @@ Here's an example of the Basic protocol configuration:
 
 To authenticate the user using credentials obtained from the user you will need to introduce these settings using the alternative configuration setup.
 
-## OAuth1.0 
+## OAuth 1.0 
 
 The OAuth1.0 authorization is the other alternative recommended in the LRS specification. This protocol requires the user to introduce its credentials in a single-sign-on (SSO) website and forward the authorization to the game. 
 Here's an example of the OAuth1.0 protocol configuration:
@@ -46,7 +46,7 @@ Here's an example of the OAuth1.0 protocol configuration:
     }
 ```
 
-## OAuth2.0
+## OAuth 2.0
 
 Althought OAuth2.0 is not yet officially supported in the LRS specification, OAuth2.0 is the most secure and flexible authorization protocol and we encourage using it when available. 
 
