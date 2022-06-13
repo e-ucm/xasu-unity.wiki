@@ -18,7 +18,7 @@ The following list of http errors are isolated by the tracker and returned to th
 - Conflict (409): An APIException(409) is thrown when the trace id is in conflict with another trace.
 - Request Entity Too Large (412): An APIException(412) is thrown when the trace is too large and the LRS rejects it.
 
-To enable the online processor you need to add the following lines to your ```tracker_config.json" file:
+To enable the online processor you need to add the following lines to your ```tracker_config.json``` file:
 ```json
     "online": "true",
     "batck_size": "256",
