@@ -18,6 +18,12 @@ The following list of http errors are isolated by the tracker and returned to th
 - Conflict (409): An APIException(409) is thrown when the trace id is in conflict with another trace.
 - Request Entity Too Large (412): An APIException(412) is thrown when the trace is too large and the LRS rejects it.
 
+To enable the online processor you need to add the following lines to your ```tracker_config.json" file:
+```json
+    "online": "true",
+    "batck_size": "256",
+    "lrs_endpoint": "<your-lrs-endpoint>"
+```
 The online processor can use authorization protocols by adding the following lines. Note that using two different authorization protocols that use redirection is not yet supported in WebGL.
 ```json
     "authorization": "<authorization-name>", // Authorization
@@ -37,9 +43,8 @@ When any circuit in the processor is closed and the connection is restored or th
 ```path
 AppData/LocalLow/<Company-Name>/<Game Name>/failed_traces.log
 ```
-To enable the fallback mode you need to use the following property in the configuration file:
+To enable the fallback mode you need to use the following property in the configuration file along with the rest of the online mode properties:
 ```json
-    "online": "true",
     "fallback": "true"
 ```
 # Local mode
