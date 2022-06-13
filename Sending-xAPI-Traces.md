@@ -6,16 +6,6 @@ There are two possibilities when sending traces:
 
 Details on each case are found bellow.
 
-# Parameters autocompleted by Xasu
-
-When using Xasu, it is possible to avoid fulfilling some parameters in the traces when they are not present.
-These parameters include:
-
-* ID: The trace id is added using the .NET Guid library.
-* Actor: The trace actor is added using the Xasu.Instance.DefaultActor value.
-* Context: The trace context is added using the Xasu.Instance.DefaultContext value. This context is automatically configured when using CMI5 so traces are CMI5 allowed.
-* Timestamp: When the trace has no timestamp, DateTime.Now is setted as Timestamp.
-
 # Using the High Level API
 
 The High Level API is a simpler way to send xAPI traces that reduces the learning curve and can potentially reduce errors.
@@ -212,3 +202,14 @@ To use this API you must create an Statement and enqueue it in Xasu as explained
 
     Debug.LogFormatted("Statement {0} sent!", statement.id);
 ```
+
+
+# Parameters autocompleted by Xasu
+
+When using Xasu, it is possible to avoid fulfilling some parameters in the traces when they are not present.
+These parameters include:
+
+* ID: The trace id is added using the .NET Guid library.
+* Actor: The trace actor is added using the Xasu.Instance.DefaultActor value.
+* Context: The trace context is added using the Xasu.Instance.DefaultContext value. This context is automatically configured when using CMI5 so traces are CMI5 allowed.
+* Timestamp: When the trace has no timestamp, DateTime.Now is setted as Timestamp.
