@@ -4,7 +4,7 @@ There are two possibilities when sending traces:
 * Using the High-Level API: Xasu High-Level API simplifies the trace creation by using static templates from the Serious Game xAPI Profile and the CMI-5 Profile.
 * Using the TinCan.NET API: Xasu uses the TinCan.NET library to model the traces. Thus, custom traces created using this API can be sent using Xasu too.
 
-Details on each case are found bellow.
+Details on each case are found bellow. Note that, when a trace is added to Xasu queue, some parameters [may be autocompleted](https://github.com/e-ucm/xasu/wiki/Sending-xAPI-Traces#parameters-autocompleted-by-xasu).
 
 # Using the High Level API
 
