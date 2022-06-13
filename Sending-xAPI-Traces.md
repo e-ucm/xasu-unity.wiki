@@ -1,4 +1,4 @@
-Trace submission from Xasu is done using an asynchronous queue. This prevents the game from freezing and allows Xasu managing the trace submission in batches, reducing the connection load and handling the different errors. In addition, it is still possible for the game to know when a trace is submitted and if any (handled) error happened while sending the specific trace.
+Trace submission from Xasu is done using an asynchronous queue. This prevents the game from freezing and allows Xasu managing the trace submission in batches, reducing the connection load and handling the different errors. In addition, it is possible to know when a trace is submitted and if any (handled) error happened while sending the specific trace.
 
 There are two possibilities when sending traces:
 * Using the High-Level API: Xasu High-Level API simplifies the trace creation by using static templates from the Serious Game xAPI Profile and the CMI-5 Profile.
@@ -179,6 +179,12 @@ The CMI5 High-Level API is explained later in section.
 The TinCan.NET API is the most flexible API for sending traces.
 
 More details about the TinCan.NET API can be found in their repository at https://rusticisoftware.github.io/TinCan.NET/
+
+To use this API, first include the TinCan.NET library in your ```.cs``` file;
+
+```cs
+using TinCan;
+```
 
 To use this API you must create an Statement and enqueue it in Xasu as explained below:
 ```cs
