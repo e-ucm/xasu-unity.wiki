@@ -6,6 +6,14 @@ To continue the login process after the SSO returns back to the game just do the
 
 Details on each authorization protocol configuration can be found ahead.
 
+## Architecture of authorization protocols
+
+To identify, create and configure the authorization protocols, Xasu uses the ```AuthorizationManager``` to initialize authorizations based on a key and a set of parameters. To initialize an authorization protocol, each protocol manages its own initialization asynchronously. Some protocols may need to redirect or to perform several requests to the authorization servers. For cases when the authorization protocol requires to listen for a response, the ```AuthUtility``` can be used to listen for a callback by passing an object implementing ```IAuthListener``` class.
+
+![Xasu Authorizations](https://user-images.githubusercontent.com/3171485/173430102-1f380a26-c0e1-44ff-abc5-0ff656169a49.png)
+
+Once the authorization protocol is configured, the processors will use the ```UpdateParamsForAuth``` method to setup the headers and parameters required to authorize the request that is going to be performed.
+
 ## No Authorization
 
 Using the "none" auth protocol, Xasu will send the traces using no bearer at all. This mode can be used for testing purposes but it is discouraged in production.
