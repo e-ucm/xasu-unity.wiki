@@ -44,7 +44,7 @@ Here's an example of the OAuth1.0 protocol configuration:
 
 ```json
     "auth_protocol": "oauth",
-    "auth_parameters" {
+    "auth_parameters": {
         "request_token_endpoint": "<request-token-endpoint>", // AKA "initiate" endpoint
         "authorize_endpoint": "<authorize-endpoint>",
         "access_token_endpoint": "<access-token-endpoint>",
