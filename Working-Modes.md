@@ -18,6 +18,13 @@ The following list of http errors are isolated by the tracker and returned to th
 - Conflict (409): An APIException(409) is thrown when the trace id is in conflict with another trace.
 - Request Entity Too Large (412): An APIException(412) is thrown when the trace is too large and the LRS rejects it.
 
+The online processor can use authorization protocols by adding the following lines. Note that using two different authorization protocols that use redirection is not yet supported in WebGL.
+```json
+    "authorization": "<authorization-name>", // Authorization
+    "authorization-parameters": { /* Authorization parameters */ }
+```
+Check the authorization Wiki page to get more information about how to configure the authorization protocol.
+
 ## Fallback
 The fallback mode is a special working mode for error-prone environments. If the fallback mode is enabled, it will store the traces locally while any circuit is open. Normally, circuits will open when the network fails or the server returns any unhandled status such as 5xx errors.
 
