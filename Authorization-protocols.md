@@ -35,7 +35,7 @@ The OAuth1.0 authorization is the other alternative recommended in the LRS speci
 Here's an example of the OAuth1.0 protocol configuration:
 
 ```json
-    "auth_protocol": "oauth"
+    "auth_protocol": "oauth",
     "auth_parameters" {
         "request_token_endpoint": "<request-token-endpoint>", // AKA "initiate" endpoint
         "authorize_endpoint": "<authorize-endpoint>",
@@ -60,7 +60,7 @@ Xasu also supports (and encourages) the use of PKCE in the client flow to guaran
 Here's an example of the OAuth2.0 protocol configuration with PKCE enabled.
 
 ```json
-    "auth_protocol": "oauth2"
+    "auth_protocol": "oauth2",
     "auth_parameters": {
         "grant_type": "code",
         "auth_endpoint": "<your-authorize-endpoint>", // AKA /auth
@@ -76,7 +76,7 @@ The "password" flow is the OAuth2.0 flow used when the client can safely manipul
 Since this authorizationmethod avoids prompting SSO pages it can be helpful when the web browser is not accessible.
 
 ```json
-    "auth_protocol": "oauth2"
+    "auth_protocol": "oauth2",
     "auth_parameters": {
         "grant_type": "password",
         "token_endpoint": "<your-token-endpoint>", // AKA /token
