@@ -65,3 +65,26 @@ To initialize Xasu using the scripting API you have to mannually create the Trac
         }
     });
 ```
+
+# Finalizing Xasu
+
+Before the game is closed, Xasu has to be finalized manually so its processors (online, offline or backup) perform their final tasks.
+
+These tasks include:
+
+* Flushing all the queues in all processors.
+* Sending all the online/fallback pending traces to the LRS (forcely requires internet connection to continue).
+* Submitting the trace backup to the backup endpoint.
+* Closing all the opened logs and connections.
+
+To finalize Xasu, the Finalize function is used. The finalization progress can be measured using the IProgress interface.
+```cs
+    var progress = new Progress<float>();
+    progress.ProgressChanged += (_, p) =>
+    {
+        Debug.Log("Finalization progress: " + p);
+    };
+    await Xasu.Instance.Finalize(progress);
+    Debug.Log("Tracker finalized");
+    Application.Quit();
+```
