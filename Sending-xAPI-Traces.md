@@ -57,6 +57,14 @@ The high-level API just provides a simpler interface to send traces. Inside of e
 
 ![Arquitectura High-Level API](https://user-images.githubusercontent.com/3171485/173591482-45f5aa7e-cbcd-407e-bc38-516de9541670.png)
 
+For instance, to send a trace with score
+```cs
+    var statement = await CompletableTracker.Instance.Completed("tutorial")
+        .WithSuccess(true)
+        .WithScore(0.8f); // completed successfully with 0.8/1.0 score
+
+    Debug.LogFormat("Statement sent with id!", statement.id);
+```
 If you want to implement your own High-Level API and/or contribute it to this repository we encourage you to inherit from the ```AbstractHighLevelTracker``` class.
 
 ## Serious Games APIs from the xAPI for SGs profile
