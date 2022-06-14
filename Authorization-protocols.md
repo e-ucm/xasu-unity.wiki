@@ -8,7 +8,7 @@ Details on each authorization protocol configuration can be found ahead.
 
 ## Architecture of authorization protocols
 
-To identify, create and configure the authorization protocols, Xasu uses the ```AuthorizationManager``` to initialize authorizations based on a key and a set of parameters. To initialize an authorization protocol, each protocol manages its own initialization asynchronously. Some protocols may need to redirect or to perform several requests to the authorization servers. For cases when the authorization protocol requires to listen for a response, the ```AuthUtility``` can be used to listen for a callback by passing an object implementing ```IAuthListener``` class.
+To identify, create and configure the authorization protocols, Xasu uses the ```AuthorizationManager``` to initialize authorizations based on a key and a set of parameters. After being selected by its key name each protocol manages its own initialization asynchronously. Some protocols may need to redirect or to perform several requests to the authorization servers. For cases when the authorization protocol requires to listen for a response, the ```AuthUtility``` is used to listen for a callback by passing an object implementing ```IAuthListener``` class.
 
 ![Xasu Authorizations](https://user-images.githubusercontent.com/3171485/173430102-1f380a26-c0e1-44ff-abc5-0ff656169a49.png)
 
