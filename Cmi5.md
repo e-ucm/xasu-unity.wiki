@@ -102,6 +102,84 @@ To simplify the creation and configuration of the context different autoconfigur
         public static Context MasteryScoreContext { get; private set; }
 ```
 
+# Using cmi5
 
+To use cmi5, you MUST upload a cmi5 package to the cmi5 supported LMS. In this package, a URI Scheme link to the game has to be present inside, but for this link to work some extra steps may be required in certain platforms.
 
+Specially, in Windows for URI Schemes to work it is necessary to use an external installer that makes the appropiate changes in the registry for the scheme to be recognized.
+
+## Creating the Windows installer
+
+When building the game for Windows, after the Build process is completed, Xasu will try to create a Windows installer using the WixSharp library. WixSharp is a library wrapper to use the Wix library to simplify the creation of ```.msi``` installers from C#. 
+
+Since WixSharp is normally not present in the system, Xasu will ask the user to download the binaries and decompress them in the Unity project root folder. These binaries only work in Windows, so make sure you use a Windows system when creating Windows installers. If WixSharp is detected, Xasu will create the installer straight away.
+
+The prompt will look like this:
+
+![image](https://user-images.githubusercontent.com/3171485/173568266-35c6c989-6be5-4f9e-b1d4-5b8fdb5db50d.png)
+
+After the package is downloaded and if the build is successfully generated, the installer will appear in the ```Installers``` folder.
+
+![image](https://user-images.githubusercontent.com/3171485/173568524-27acd9fd-27eb-4213-9038-9db5bea10eb4.png)
+
+# Creating the cmi5 package
+NOTE: This process will be automated in future versions.
+
+To launch the game from a cmi5 the Assignable Unit (AU) has to point to the game url. This is normally defined in the cmi5.xml package manifest.
+
+This cmi5.xml package manifest is included inside of a Zip file along with the required contents.
+
+Creating a cmi5 package for Windows, Mac, Linux, Android and iOS
+In this platforms, the game MUST be installed in the system manually. Afterwards, the user can use the cmi5 link to launch the assignable unit.
+
+This cmi5 link is defined in the <url> tag of the <au>. For cmi5 it has to follow the next format: <bundle-name>://cmi5/<url-encoded-exe-name>
+
+A minimal cmi5.xml can be found below:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="http://e-ucm/examples/game-course">
+    <title><langstring lang="en-US">Course Title</langstring></title>
+    <description><langstring lang="en-US">Course description</langstring></description>
+  </course>
+  <au id="http://e-ucm/examples/game-au" moveOn="CompletedOrPassed" masteryScore="1.0">
+    <title><langstring lang="en-US">Game Title</langstring></title>
+    <description><langstring lang="en-US">Game Description</langstring></description>
+    <url>com.DefaultCompany.XasuGame://cmi5/Xasu%20Game</url> <!-- <bundle-name>://cmi5/<url-encoded-exe-name> -->
+  </au>
+</courseStructure>
+```
+This cmi5.xml file is then compressed alone in a zip file and uploaded to any cmi5 compatible platform.
+
+As long as the game is installed in the platform the web browser will ask to open the game.
+
+Creating a cmi5 self-hosted package for WebGL
+In contrast to the other platforms, WebGL content can be run inside of the Web browser. For this reason, it is also possible to include the WebGL content in the cmi5 package and let the LMS host the content.
+
+A Minimal cmi5.xml for WebGL content is found below. In contrast to the previous example, the url just points to the index.html file:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<courseStructure xmlns="https://w3id.org/xapi/profiles/cmi5/v1/CourseStructure.xsd">
+  <course id="http://e-ucm/examples/game-course">
+    <title><langstring lang="en-US">Course Title</langstring></title>
+    <description><langstring lang="en-US">Course description</langstring></description>
+  </course>
+  <au id="http://e-ucm/examples/game-au" moveOn="CompletedOrPassed" masteryScore="1.0">
+    <title><langstring lang="en-US">Game Title</langstring></title>
+    <description><langstring lang="en-US">Game Description</langstring></description>
+    <url>./index.html</url>
+  </au>
+</courseStructure>
+```
+The cmi5 package is then created by adding the cmi5.xml file into the WebGL build folder root (at the same level of the index.html file), and zipping (.zip) all together.
+
+An example of the "package.zip" folder structure could be:
+
+```
+./Build/
+./StreamingAssets/
+./TemplateData/
+./cmi5.xml
+./index.html
+```
 
