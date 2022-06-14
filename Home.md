@@ -11,16 +11,14 @@ Here you can find some recommended reading about xAPI and cmi5:
 * xAPI full specification and documentation: https://github.com/adlnet/xAPI-Spec
 * Cmi5 overview: https://xapi.com/cmi5/
 * Cmi5 specification: https://aicc.github.io/CMI-5_Spec_Current/
-
 # Documentation structure
 
 * Documentation Home Page (this page)
-* The "Super" in Xasu
-* Quick Start
+* [The "Super" in Xasu](https://github.com/e-ucm/xasu/blob/main/README.md#the-super-in-xasu)
+* [Quick Start](https://github.com/e-ucm/xasu/blob/main/README.md#quick-start)
   * Installation
   * Minimal tracker configuration
-  * Including Xasu in your Unity scene
-  * Initializing Xasu
+  * Including Xasu in your scene
   * Sending your first xAPI trace
   * Finalizing the tracker
 * Xasu Features
