@@ -37,19 +37,71 @@ When using cmi5, all xAPI traces sent to the LRS have to be either "cmi5 defined
 
 All of the resources required to use cmi5 (such as the registration value, the LaunchMode or the MasteryScore) are automatically gathered in the ```Cmi5Helper``` static class.
 
-## cmi5 defined statements
+## cmi5 **defined** statements
 
 The cmi5 defined statements are the main cmi5 traces that communicate information to the LMS about the state of the activity. These traces must include the ```context.registration``` field in the trace and the cmi5 category to the ```context.contextActivities.category```. Furthermore, specific cmi5 traces may include more categories and extensions to be cmi5 defined.
 
-The traces sent by the AU include (_please note that the following list do not include the list of traces sent by the LMS)_:
-* Initialized: This trace MUST be sent by the AU (your game or application) at the beginning of the activity. **This trace is launched automatically when Xasu initializes having cmi5 enabled.**
-* _MoveOn Traces_: These traces are sent by the AU to determine the activity result depending on the MoveOn criteria of the activity. In these traces, special categories and extensions must be added to the traces to become cmi5 defined.
+The statements sent by the AU include (_please note that the following list do not include the list of statements sent by the LMS)_:
+* Initialized: This statement MUST be sent by the AU (your game or application) at the beginning of the activity. **This statement is launched automatically when Xasu initializes having cmi5 enabled.**
+* _MoveOn Traces_: These statements are sent by the AU to determine the activity result depending on the MoveOn criteria of the activity. In these traces, special categories and extensions must be added to the traces to become cmi5 defined.
   * Passed: Indicates if the player has passed the activity. An score must be added in the trace scaled to the MasteryScore property.
   * Failed: Same as passed, but when the score obtained is less than the MasteryScore property you must send the Failed trace instead.
   * Completed: Indicates that the activity has been completed either it has passed or failed.
-* Terminated: This trace MUST be sent by the AU at the end of the activity, either it has been completed or not. **This trace is launched automatically when Xasu finalizes having cmi5 enabled.**
+* Terminated: This statement MUST be sent by the AU at the end of the activity, either it has been completed or not. **This statement is launched automatically when Xasu finalizes having cmi5 enabled.**
 
-## cmi5
+## cmi5 **allowed** statements
+
+The rest of the statements sent to an LRS while using the cmi5 profile have to be cmi5 **allowed** to be accepted by the LRS. Otherwise, the LRS will reject the statement.
+
+To make a trace cmi5 allowed, it has to include the ```context.registration``` property in the context of the statement. To simplify this, when using cmi5 the Xasu ```DefaultContext``` property will include the ContextTemplate provided by cmi5 during the launching with the ```context.registration``` property setted. 
+
+Thus **when any trace is enqueued to Xasu not having its ```context``` property setted will automatically become cmi5 allowed** when cmi5 is enabled.
+
+# Using cmi5 High-Level API
+
+When using cmi5 with Xasu, both Initialized and Terminated statements are sent automatically (the duration of the activity is calculated automatically). Other traces such as Passed, Failed or Completed can be sent using the High-Level API.
+
+Some examples of its usage are found below:
+```cs
+    // Sending Completed trace
+    await Cmi5Tracker.Instance.Completed(Time.realtimeSinceStartup - initTime)
+
+    // Sending Passed or Failed based on MasteryScore
+    if (score < Cmi5Helper.MasteryScore)
+        await Cmi5Tracker.Instance.Failed(score, Time.realtimeSinceStartup - initTime);
+    else
+        await Cmi5Tracker.Instance.Passed(score, Time.realtimeSinceStartup - initTime);
+
+```
+
+# Other considerations when using cmi5
+
+To decide which trace to send you can use the ```Cmi5Helper.MoveOn``` property, for instance:
+```cs
+    switch(Cmi5Helper.MoveOn)
+    {
+        case MoveOn.Completed: /*...*/ break;
+        case MoveOn.CompletedAndPassed: /*...*/ break;
+        case MoveOn.CompletedOrPassed: /*...*/ break;
+        case MoveOn.Passed: /*...*/ break;
+        case MoveOn.NotApplicable: /*...*/ break;
+    }
+```
+
+To simplify the creation and configuration of the context different autoconfigured contexts are present in Cmi5Helper:
+```cs
+        // Default ContextTemplate (this context does not guarantee statements to become cmi5 allowed!)
+        public static Context ContextTemplate { get; set; }
+        // Minimal cmi5 allowed context
+        public static Context Cmi5Allowed { get; set; }        
+        // Minimal cmi5 defined context
+        public static Context Cmi5Context { get; private set; }
+        // Context for traces with MoveOn (Completed, Passed or Failed)
+        public static Context MoveOnContext { get; private set; }
+        // Context for traces with MasteryScore (Passed or Failed)
+        public static Context MasteryScoreContext { get; private set; }
+```
+
 
 
 
