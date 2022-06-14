@@ -15,3 +15,53 @@ If any error happens in any of the steps, Xasu will enter in ```Errored``` state
 The diagram below ilustrates the state machine diagram:
 
 ![Xasu State Machone](https://user-images.githubusercontent.com/3171485/173606029-a91a6fa2-6528-420a-9977-6dea16973834.png)
+
+# Initialization
+
+By default, Xasu starts up in a Idle (Created) state. In this state, Xasu is still in a blank state and is not ready to handle any traces.
+
+To initialize it, there are threepossibilities:
+* AutoStart using the configuration file
+* Manual start using the configuration file (recommended)
+* Manual start using the scripting API
+
+## Initialization Architecture
+
+The following diagram illustrates the parts involved in the Tracker initialization.
+![Xasu Init Architecture (1)](https://user-images.githubusercontent.com/3171485/173606903-1bf8441d-6287-44e0-a713-208a140ffc37.png)
+
+Please note that Authorization initialization may require the game to open browser windows or perform redirections (in WebGL). 
+
+## Using the AutoStart
+
+To use AutoStart just check the ```AutoStart``` property in XasuTracker from the GameObject Inspector.
+
+![image](https://user-images.githubusercontent.com/3171485/173606518-8ca48107-caea-4770-a09b-d33ac5e0c5b5.png)
+
+## Using the configuration file
+
+To initialize Xasu using the configuration file located in the StreamingAssets folder you just have to call to.
+
+```cs
+    await Xasu.Instance.Init();
+```
+
+Note that "Init" is an asynchronous task and thus await is the preferred method to continue after initialization.
+
+## Using the scripting API
+
+To initialize Xasu using the scripting API you have to mannually create the TrackerConfig object and pass it to the Init function.
+
+```cs
+    await Xasu.Instance.Init(new TrackerConfig
+    {
+        Online = true,
+        LRSEndpoint = "https://my.lrs.endpoint/",
+        AuthProtocol = "basic",
+        AuthParameters = new Dictionary<string, string>
+        {
+            { "username", "your-username" },
+            { "password", "your-password" }
+        }
+    });
+```
