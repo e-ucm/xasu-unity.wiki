@@ -51,6 +51,14 @@ Below you can see how to manipulate the trace, await for its result and retrieve
 
 Below you can see the rest of the APIs.
 
+## High-Level architecture
+
+The high-level API just provides a simpler interface to send traces. Inside of each high-level API implementation, traces are enqueued into ```XasuTracker``` and a ```StatementPromise``` object is returned. This object is _awaitable_ but also works like the ```Builder``` pattern, letting you modify the trace before it gets send. Some of these modifications include adding extensions, results or scores.
+
+![Arquitectura High-Level API](https://user-images.githubusercontent.com/3171485/173591482-45f5aa7e-cbcd-407e-bc38-516de9541670.png)
+
+If you want to implement your own High-Level API and/or contribute it to this repository we encourage you to inherit from the ```AbstractHighLevelTracker``` class.
+
 ## Serious Games APIs from the xAPI for SGs profile
 
 There are four different Serious Games APIs for sending traces related to serious games. 
