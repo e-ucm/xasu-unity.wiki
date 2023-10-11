@@ -16,42 +16,8 @@ Here you can find some recommended reading about xAPI and cmi5:
 * Documentation Home Page (this page)
 * [The "Super" in Xasu](https://github.com/e-ucm/xasu/blob/main/README.md#the-super-in-xasu)
 * [Quick Start](https://github.com/e-ucm/xasu/blob/main/README.md#quick-start)
-  * Installation
-  * Minimal tracker configuration
-  * Including Xasu in your scene
-  * Sending your first xAPI trace
-  * Finalizing the tracker
-* Xasu Features
-  * Working Modes
-    * Online mode
-      * Fallback
-    * Local mode
-    * Backup mode
-  * Authorization protocols
-    * No authorization
-    * Basic authorization
-    * OAuth 1.0 protocol
-    * OAuth 2.0 protocol
-      * Login with Client Flow
-      * Use Resource-Owned Password Credentials
-  * Cmi5 protocol
-  * Partial traces
-  * Network check
-* Sending Traces with Xasu
-  * Using the High-Level API
-  * Using the TinCan.NET API
-  * Parameters autocompleted by Xasu
-* Cmi5 Usage in Xasu
-  * How does cmi5 work in Xasu?
-  * Enabling cmi5 in the configuration file
-  * Sending cmi5 xAPI traces
-    * cmi5 defined statements
-    * cmi5 allowed statements
-    * Using cmi5 High-Level API
-  * Creating the game installer for Windows
-  * Creating the cmi5 package
-    * Native platforms: Windows, Mac, Linux, Android and iOS
-    * WebGL platform
-* Important links
-* Contributing
-* License
+* [Authorization Protocols](https://github.com/e-ucm/xasu/wiki/Authorization-protocols)
+* [Setting up CMI-5](https://github.com/e-ucm/xasu/wiki/Cmi5)
+* [Sending xAPI traces](https://github.com/e-ucm/xasu/wiki/Sending-xAPI-Traces)
+* [Working modes](https://github.com/e-ucm/xasu/wiki/Working-Modes)
+* [Working in Unity with Xasu](https://github.com/e-ucm/xasu/wiki/Working-with-Xasu)
