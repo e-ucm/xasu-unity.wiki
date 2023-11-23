@@ -55,7 +55,7 @@ AppData/LocalLow/<Company-Name>/<Game Name>/traces.log
 ```
 To enable the local mode and configure the output format include the following configuration lines:
 ```json
-    "local": "true",
+    "offline": "true",
     "format": "XAPI"
 ```
 # Backup mode
