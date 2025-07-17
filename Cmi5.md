@@ -26,7 +26,7 @@ To enable it in the configuration file you can use the following minimal configu
 ```json
 {
     "online":"true",
-    "auth-protocol": "cmi5"
+    "auth_protocol": "cmi5"
 }
 ```
 _Note that neither "lrs-endpoint" nor "auth-protocol-parameters" are required to use cmi5._
