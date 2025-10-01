@@ -20,14 +20,14 @@ The following list of http errors are isolated by the tracker and returned to th
 
 To enable the online processor you need to add the following lines to your ```tracker_config.json``` file:
 ```json
-    "online": "true",
-    "batck_size": "256",
+    "online": true,
+    "batch_size": "256",
     "lrs_endpoint": "<your-lrs-endpoint>"
 ```
 The online processor can use authorization protocols by adding the following lines. Note that using two different authorization protocols that use redirection is not yet supported in WebGL.
 ```json
-    "authorization": "<authorization-name>", // Authorization
-    "authorization-parameters": { /* Authorization parameters */ }
+    "auth_protocol": "<authorization-name>", // Authorization
+    "auth_parameters": { /* Authorization parameters */ }
 ```
 Check the authorization Wiki page to get more information about how to configure the authorization protocol.
 
@@ -45,7 +45,7 @@ AppData/LocalLow/<Company-Name>/<Game Name>/failed_traces.log
 ```
 To enable the fallback mode you need to use the following property in the configuration file along with the rest of the online mode properties:
 ```json
-    "fallback": "true"
+    "fallback": true
 ```
 # Local mode
 The local mode saves traces in a permanent local file in the selected format. At the current version it is only possible to store the traces in xAPI format. However, the CSV format is one planned feature. Traces in the local mode are stored in the following file:
@@ -55,7 +55,7 @@ AppData/LocalLow/<Company-Name>/<Game Name>/traces.log
 ```
 To enable the local mode and configure the output format include the following configuration lines:
 ```json
-    "offline": "true",
+    "offline": true,
     "format": "XAPI"
 ```
 # Backup mode
@@ -63,21 +63,21 @@ The backup mode saves the traces in a temporal local file location for later sub
 
 To enable the backup mode include the following configuration lines:
 ```json
-    "backup": "true",
-    "backup-format": "XAPI"
+    "backup": true,
+    "backup_trace_format": "XAPI"
 ```
 To enable the uploading you have to add the following lines:
 ```json
-    "backup-endpoint": "<your-backup-endpoint>"
+    "backup_endpoint": "<your-backup-endpoint>"
 ```
 Optionally, the backup can use authorization protocols by adding the following lines. Note that using two different authorization protocols that use redirection is not yet supported in WebGL.
 ```json
-    "backup-authorization": "<authorization-name>", // Optional authorization
-    "backup-authorization-parameters": { /* Optional authorization parameters */ }
+    "backup_auth_protocol": "<authorization-name>", // Optional authorization
+    "backup_auth_parameters": { /* Optional authorization parameters */ }
 ```
 In addition to the normal authorization keywords, the "same" keyword can be used to use the same authorization from the online mode in the backup upload.
 ```json
-    "backup-authorization": "same", // Optional authorization
+    "backup_auth_protocol": "same", // Optional authorization
 ```
 Finally, the backup request (method, headers, content-type, query parameters, etc.) can be configured by using the following configuration lines.
 ```json
